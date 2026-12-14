@@ -15,7 +15,7 @@ The path gate opens only when all of the following are true:
 3. The user has seen the resolved paths and confirmed them for the stated operation scope.
 4. The machine, workspace, paths, and operation scope still match what was confirmed.
 
-If any item changes, ask again. Path confirmation does not authorize an installation command; installation has a separate gate.
+Reuse explicit approval within the same run while all conditions still hold. Ask once for missing or changed targets and operations. Reconfirm the full affected set on a different machine or workspace. Path approval never authorizes an installation command. Continue permitted read-only work while a write is blocked.
 
 ## Config Discovery
 
@@ -47,7 +47,7 @@ Do not add a default drive or default mount to the config template. Do not deriv
 
 ## Required Path Confirmation Prompt
 
-Before a filesystem-changing action, show only paths relevant to that action. A complete Owner-handoff bootstrap normally uses:
+When approval is missing, show only the unresolved paths and operations relevant to that action. A complete Owner-handoff bootstrap normally uses:
 
 ```text
 I need confirmation before changing the filesystem.
@@ -63,7 +63,7 @@ Reports/output path: <absolute_reports_dir or not applicable>
 Please confirm these exact paths for the stated operation, or provide corrected absolute paths.
 ```
 
-For Windows, show complete absolute paths including drive letters or UNC roots. For macOS/Linux, show complete absolute paths including mounted volumes when applicable. Do not continue until the user confirms the displayed values.
+For Windows, show complete absolute paths including drive letters or UNC roots. For macOS/Linux, show complete absolute paths including mounted volumes when applicable. Wait for explicit confirmation before changing those targets.
 
 The user's earlier personal preference may be mentioned as a candidate only when it is relevant and clearly labeled as unconfirmed. Never imply that it is a standard layout.
 
@@ -92,7 +92,7 @@ To inspect candidate paths from a config without authorizing writes:
 & "<skill_dir>\scripts\inspect_environment.ps1" -ConfigPath "<absolute_config_path>" -Json
 ```
 
-After the user confirms every displayed absolute path, record the confirmation for this run:
+The inspector validates a full bootstrap configuration. It requires absolute values for `formal_repo`, `owner_handoff_root`, `safe_copy`, `handoff_root` and `reports_dir`, even when a narrower task does not need all five. For limited read-only work, omit `-ConfirmedPaths` and avoid creating unused directories. Never add dummy values to pass the inspector. For a full bootstrap, pass `-ConfirmedPaths` only after explicit confirmation of all displayed targets for this run:
 
 ```powershell
 & "<skill_dir>\scripts\inspect_environment.ps1" -ConfigPath "<absolute_config_path>" -ConfirmedPaths -Json
@@ -127,7 +127,7 @@ When tools are missing:
    - macOS: `/Applications`, system or Homebrew prefixes, `$HOME/Library`, home-level config, and package-manager state.
    - Linux: `/usr`, `/usr/local`, `/opt`, home-level local/cache/config directories, and package-manager state.
 4. Before installation, present:
-   - tool and purpose
+   - tool, trusted source, purpose and any cost
    - install scope
    - exact target directory
    - exact command
@@ -149,6 +149,7 @@ Use a direct prompt before running install commands:
 I need separate confirmation before installing tools.
 
 Tool: <tool>
+Source and cost: <source and expected charges>
 Purpose: <purpose>
 Scope: <system-required | reusable development tool | project-specific | temporary>
 Target directory: <absolute_path>
@@ -182,7 +183,7 @@ Do not insert a habitual drive letter or folder naming convention into this temp
 
 ## State Recording
 
-After bootstrap, record in the project state file:
+After bootstrap, record in the authorized project state file. If writes are out of scope, report the relevant status inline:
 
 - Config source used.
 - Exact paths displayed to the user.

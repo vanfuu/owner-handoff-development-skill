@@ -17,6 +17,7 @@ Use this checklist when an implementer says a task is complete.
 
 ## 2. Patch Review
 
+- Match task ID and baseline to the current checkout. Compare the patch with the file list and actual changes, including new files. Resolve drift before integration.
 - Inspect `patch.diff` before applying it.
 - Compare changed files with allowed scope.
 - Look for accidental formal repo paths, private paths, credentials, `.env`, API keys, raw logs, generated junk, or unrelated churn.
@@ -63,6 +64,8 @@ git diff --check
 
 Use project-specific equivalents when these commands do not exist. Do not report checks as passed unless they were run in the current integration state.
 
+Exercise the requested workflow against the final integrated state. Map acceptance criteria to observed outcomes. Recheck after corrections. A blocked, failed or skipped required check keeps the affected criterion open. Continue independent permitted checks and report gaps.
+
 ## 6. GitHub Delivery
 
 - Commit only reviewed formal repo changes.
@@ -99,4 +102,4 @@ Record:
 
 ## 8. Safe Copy Refresh
 
-Refresh `<safe_copy>` from the formal baseline after meaningful integration, especially before giving another code task. This prevents stacked stale patches and lowers review cost.
+Check the safety copy for pending work and verify the approved refresh scope. Preserve outstanding changes. Refresh from the integrated baseline only when safe, then check the revision before issuing another task.

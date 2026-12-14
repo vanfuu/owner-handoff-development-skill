@@ -4,7 +4,7 @@ Use these templates when setting up the Owner handoff workflow for a new project
 
 ## MEMORY_BRIDGE_PROTOCOL.md Template
 
-```markdown
+````markdown
 # Codex / Implementer Memory Bridge Protocol
 
 更新时间：YYYY-MM-DD
@@ -64,7 +64,7 @@ Stage reports:
 
 On a new machine, read config first, detect required tools, and confirm every affected absolute path before creating or writing folders. A config, remembered drive, prior project layout, current working directory, or example is candidate information only and never authorizes filesystem changes.
 
-Record the config source, exact confirmed paths, confirmation scope, tool detection result, and any separately confirmed installation actions in `CURRENT_STATE.md`.
+Within a run, reuse explicit approval only for the same machine, workspace, targets and operations. Record the config source, confirmation scope, tool detection and separate installation decisions in the authorized `CURRENT_STATE.md`. State entries alone never grant permission.
 
 ## Roles
 
@@ -125,11 +125,11 @@ Before work:
 - No secrets or private credentials in handoff files.
 - No real external actions unless explicitly approved and in scope.
 - No stacked unreviewed code tasks unless the Owner deliberately accepts the risk.
-```
+````
 
 ## CURRENT_STATE.md Template
 
-```markdown
+````markdown
 # Project Current State
 
 更新时间：YYYY-MM-DD
@@ -211,7 +211,7 @@ PR:
 Verification:
 
 ```text
-- command: result
+- requirement / tested revision and working-tree state / sanitized command or action / observed result / unresolved gap
 ```
 
 Repository delivery cadence:
@@ -290,4 +290,4 @@ When the user returns, read this checkpoint first and continue with: <next concr
 ## Historical Snapshots
 
 Move older snapshots below this line. The top snapshot is authoritative.
-```
+````
