@@ -14,7 +14,7 @@ For an existing convention, keep that convention, for example `CLAUDE-TASK-085-*
 
 ## Task File Template
 
-```markdown
+````markdown
 # IMPLEMENTER-TASK-001: Short Title
 
 ## Read First
@@ -31,6 +31,10 @@ Explain the product/architecture reason for this task and what previous task it 
 ## Goal
 
 State the concrete outcome in one paragraph.
+
+## Baseline
+
+Record the task ID, formal revision and safety-copy baseline. Include known local differences. If the copy has drifted, report the mismatch before touching affected files.
 
 ## Allowed Scope
 
@@ -52,13 +56,13 @@ State the concrete outcome in one paragraph.
 
 ## Acceptance Criteria
 
-- Observable behavior that must be true.
+- For each requirement, specify the input or action, expected observable result and evidence needed to check it.
 - Expected files or outputs.
 - Backward compatibility requirements.
 
 ## Required Verification
 
-Record exact commands and results in verification.md.
+In verification.md record the tested revision and working-tree state, sanitized commands, observed results and gaps. Identify failed, blocked and skipped checks explicitly. Include a regression case for a bug fix.
 
 ```powershell
 .\.venv\Scripts\python.exe -m ruff check .
@@ -93,7 +97,7 @@ Return a rework report instead of forcing a patch if:
 - Tests fail and the fix requires broad redesign.
 - The task requires secrets, external services, destructive actions, or production data.
 - The implementation would exceed the allowed scope.
-```
+````
 
 ## Copyable Instruction Template
 

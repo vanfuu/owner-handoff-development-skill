@@ -94,7 +94,7 @@ Before starting a stage, define:
 - tag/release trigger, if any
 - user-facing report requirement, if any
 
-If stage criteria are missing, create or update the roadmap/state files before deciding push frequency.
+If stage criteria are missing, define them in an approved roadmap or state file. Without write permission, keep the decision inline and note any required records still outstanding. Cadence does not authorize publication.
 
 ## Verification Before Push
 

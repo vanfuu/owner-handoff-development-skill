@@ -31,7 +31,7 @@ This skill is useful when you want Codex to act as the final engineering owner w
 
 The skill has no default drive, mount point, repository root, tools directory, or folder naming convention. It must not turn values from memory, prior projects, the current computer, examples, or another user into universal defaults.
 
-Before creating, cloning, copying, deleting, installing, or writing, Codex must display every affected absolute path and obtain the user's confirmation for the stated operation. A discovered config is candidate input only. Path confirmation and install-plan confirmation are separate gates.
+Before creating, cloning, copying, deleting, installing, or writing, Codex must display every affected absolute path and obtain the user's confirmation for the stated operation. A discovered config is candidate input only. Path confirmation and install-plan confirmation are separate gates. Reuse explicit path approval within one run only while the machine, workspace, resolved targets and permitted operations remain unchanged. Continue independent read-only checks while waiting for a decision. A read-only audit requires no setup writes.
 
 ## Install
 
@@ -126,7 +126,7 @@ MIT. This license is intentionally permissive for a workflow/tooling skill: peop
 
 Skill 不预设默认盘符、挂载点、仓库根目录、工具目录或文件夹命名方式。来自记忆、历史项目、当前电脑、示例或其他使用者的路径习惯，都不能被提升为通用默认值。
 
-在创建、克隆、复制、删除、安装或写入之前，Codex 必须展示所有受影响的绝对路径，并取得使用者对本次操作范围的明确确认。自动发现的配置文件只提供候选值。路径确认与安装方案确认是两道独立门禁。
+在创建、克隆、复制、删除、安装或写入之前，Codex 必须展示所有受影响的绝对路径，并取得使用者对本次操作范围的明确确认。自动发现的配置文件只提供候选值。路径确认与安装方案确认是两道独立门禁。同一次运行中，机器、工作区、目标路径和操作范围均未改变时，沿用已有的明确确认。等待决定期间继续独立且获准的只读检查。纯只读审计无需创建交接文件。
 
 ## 安装
 

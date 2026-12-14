@@ -15,6 +15,8 @@ Record before inspection:
 
 Treat placeholder or permission-gate tasks literally. If the user asks for one exact acknowledgement before audit access, do only that.
 
+If all writes are prohibited, keep the evidence and handoff in the response. Do not create a bridge, checkpoint, log, cache, report directory or manifest on disk. For an explicitly required file package without an approved destination, deliver the allowed findings and mark package closure blocked. Never silently switch a required file package to an inline deliverable.
+
 ## 2. Prove Snapshot Identity
 
 Capture the baseline before substantive review:
@@ -53,7 +55,7 @@ For candidate acceptance, independently validate syntax/schema, allowed enum val
 
 ## 5. Verify Without Weakening Boundaries
 
-Run project checks in the audited snapshot when permitted. A timeout is inconclusive: rerun with a controlled longer limit or record it as unverified. If installs are forbidden, prefer no-install inspection such as source import checks, `git archive`, wheel/sdist content validation, static contract checks, and existing-environment tests.
+Run project checks in the audited snapshot when permitted. Check for side effects first, including test caches, bytecode, report files and Git index refreshes. For strictly read-only audits use read-only equivalents such as `git --no-optional-locks status --porcelain` and skip checks that cannot respect the boundary. A timeout is inconclusive: rerun with a controlled longer limit or record it as unverified. If installs are forbidden, prefer no-install inspection such as source import checks, `git archive`, wheel/sdist content validation, static contract checks, and existing-environment tests.
 
 Do not claim current-source E2E coverage from fixtures or prebuilt artifacts. Label unavailable GUI, external service, model, platform, authentication, or hardware checks as `not verified` with the reason.
 
@@ -92,7 +94,7 @@ For a full repository or architecture audit, prefer:
 - completion status and copy-ready Owner handoff
 - manifest of formal deliverables
 
-Generate the manifest last. Include each formal deliverable's relative path, SHA-256, and size; exclude the manifest itself, temporary/cache files, and raw private paths. Re-run manifest validation after final edits.
+For a file package, generate the manifest last. Include each formal deliverable's relative path, SHA-256, and size; exclude the manifest itself, temporary/cache files, and raw private paths. Re-run manifest validation after final edits.
 
 ## 8. Final Integrity Check
 
@@ -100,10 +102,10 @@ Before claiming closure:
 
 1. Recheck audit worktree and formal repository identity and cleanliness.
 2. Confirm all required artifacts exist and no forbidden files were written.
-3. Validate machine-readable artifacts and the manifest.
+3. For file delivery, validate machine-readable artifacts and the manifest.
 4. Confirm every HIGH/CRITICAL finding has sufficient evidence.
 5. Confirm limitations and unverified checks are explicit.
 6. Confirm the gate decision names every blocking or manual condition.
-7. Provide a concise, copy-ready handoff containing snapshot, verdict, delivery directory, next allowed action, and prohibited advancement.
+7. Provide a concise, copy-ready handoff containing snapshot, verdict, delivery location (or inline), next allowed action, and prohibited advancement.
 
-Stop only when the evidence package is internally consistent, the manifest matches the final files, the source boundary remains intact, and the next conversation can act without reconstructing hidden context.
+Stop only when the evidence package is internally consistent, any required manifest matches the final files, the source boundary remains intact, and the next conversation can act without reconstructing hidden context.
